@@ -28,27 +28,77 @@ FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 
 def fig(p, scale=1, cls=""):
     return (f'<figure class="tint {cls}" style="--accent:{p["accent"]};--s:{scale}">'
-            f'<img src="img/bottle.webp" alt="MLS {p["date"]} fragrance bottle" loading="lazy"><i></i></figure>')
+            f'<img src="img/bottle-cut.webp" alt="MLS {p["date"]} fragrance bottle" loading="lazy"><i></i></figure>')
 
-def card(p):
-    return f'''      <article class="dcard glass tilt reveal" style="--accent:{p["accent"]}">
-        {fig(p)}
-        <div class="dcard__body">
-          <h3 class="dcard__date silver">{p["date"]}</h3>
-          <p class="dcard__tag">{E(p["tagline"])}</p>
-          <p class="dcard__card">{E(p["card"])}</p>
-          <span class="chip">{E(p["family"])}</span>
-          <a class="btn btn--glass" href="{p["slug"]}.html">View Fragrance <span aria-hidden="true">→</span></a>
-        </div>
-      </article>'''
+def card(p, i):
+    notes = "".join(f"<li>{E(n)}</li>" for n in (p["top"][0], p["heart"][0], p["base"][0]))
+    return f'''        <article class="dcard" style="--accent:{p["accent"]}">
+          <a class="dcard__a" href="{p["slug"]}.html" aria-label="View fragrance {p["date"]}">
+            <div class="dcard__inner">
+              <div class="dcard__media">
+                <span class="dcard__ghost" aria-hidden="true">{p["date"]}</span>
+                {fig(p)}
+                <span class="dcard__idx">0{i+1}<em> / 05</em></span>
+                <span class="chip dcard__chip">{E(p["family"])}</span>
+              </div>
+              <div class="dcard__info">
+                <h3 class="dcard__date silver">{p["date"]}</h3>
+                <p class="dcard__tag">{E(p["tagline"])}</p>
+                <ul class="dcard__notes">{notes}</ul>
+                <span class="dcard__cta"><b>View Fragrance</b><i aria-hidden="true">→</i></span>
+              </div>
+            </div>
+          </a>
+        </article>'''
 
 def chip(p):
     return f'          <li><a href="{p["slug"]}.html"><b class="silver">{p["date"]}</b><small>{E(p["family"])}</small><span aria-hidden="true">→</span></a></li>'
 
+FOOTER = '''<footer class="ft">
+  <div class="wrap ft__cta">
+    <p class="eyebrow">MLS</p>
+    <h2 class="silver">Find your date.</h2>
+    <a class="btn btn--outline" href="index.html#collection">Discover the dates <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="wrap ft__grid">
+    <div class="ft__brand">
+      <div class="ft__logo">MLS</div>
+      <p>A niche fragrance house. Five sculptural fragrances, each named by a single date.</p>
+    </div>
+    <div class="ft__col">
+      <h4>Collection</h4>
+      <ul>__DATES__</ul>
+    </div>
+    <div class="ft__col">
+      <h4>The House</h4>
+      <ul>
+        <li><a href="index.html#story">Story</a></li>
+        <li><a href="index.html#philosophy">Philosophy</a></li>
+        <li><a href="index.html#collection">The Dates</a></li>
+      </ul>
+    </div>
+    <div class="ft__col">
+      <h4>Connect</h4>
+      <ul>
+        <li data-social="instagram"><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li data-social="whatsapp"><a href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li data-social="email"><a href="#">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft__word" aria-hidden="true"><span>M</span><span>L</span><span>S</span></div>
+  <div class="wrap ft__bar">
+    <small>© 2026 MLS. All rights reserved.</small>
+    <small>A date. A scent. An identity.</small>
+    <a class="ft__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>'''.replace("__DATES__", "".join(f'<li><a href="{q["slug"]}.html">{q["date"]}</a></li>' for q in PRODUCTS))
+
 # ---------------- index ----------------
 tpl = open(os.path.join(ROOT, "tools", "index.template.html"), encoding="utf-8").read()
 marq = "\n".join(f"      <span>{p['date']}</span>" for p in PRODUCTS * 2)
-out = (tpl.replace("{{CARDS}}", "\n".join(card(p) for p in PRODUCTS))
+out = (tpl.replace("{{CARDS}}", "\n".join(card(p, i) for i, p in enumerate(PRODUCTS)))
+          .replace("{{FOOTER}}", FOOTER)
           .replace("{{CHIPS}}", "\n".join(chip(p) for p in PRODUCTS))
           .replace("{{MARQUEE}}", marq))
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
@@ -154,16 +204,14 @@ def page(p, idx):
 </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__in">
-    <div class="footer__brand">MLS</div>
-    <nav><a href="index.html#story">Story</a><a href="index.html#philosophy">Philosophy</a><a href="index.html#collection">The Dates</a></nav>
-    <small>© 2026 MLS. A date. A scent. An identity.</small>
-  </div>
-</footer>
+{FOOTER}
 <script src="js/config.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/product.js"></script>
+<script src="js/animations.js"></script>
 </body>
 </html>
 '''
