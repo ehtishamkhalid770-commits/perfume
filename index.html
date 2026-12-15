@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MLS ARGENT — Eau de Parfum</title>
-<meta name="description" content="MLS ARGENT — a fragrance cast in liquid silver. Scroll through the unsealing and the mist.">
+<title>MLS — A Date. A Scent. An Identity. | Niche Fragrance Collection</title>
+<meta name="description" content="MLS is a niche fragrance house. Five sculptural fragrances, each named by a single date: 17.09, 08.04, 26.11, 12.06, 03.02. Every date holds a different identity.">
 <meta name="theme-color" content="#050507">
-<meta property="og:title" content="MLS ARGENT — Eau de Parfum">
-<meta property="og:description" content="A fragrance cast in liquid silver.">
+<meta property="og:title" content="MLS — A Date. A Scent. An Identity.">
+<meta property="og:description" content="Five fragrances named by date. Every date holds a different identity.">
 <meta property="og:image" content="img/bottle.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,6 @@
 </head>
 <body>
 
-<!-- Loader -->
 <div class="loader" id="loader" aria-live="polite">
   <div class="loader__inner">
     <div class="loader__logo">MLS</div>
@@ -26,29 +25,22 @@
   </div>
 </div>
 
-<!-- Scroll progress -->
 <div class="progress"><span id="progressBar"></span></div>
 
-<!-- Nav -->
 <header class="nav glass">
-  <a class="nav__logo" href="#top" aria-label="MLS home">MLS<span>·</span>ARGENT</a>
+  <a class="nav__logo" href="#top" aria-label="MLS home">MLS</a>
   <nav class="nav__links" aria-label="Primary">
     <a href="#story">Story</a>
-    <a href="#notes">Notes</a>
-    <a href="#collection">Collection</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#collection">The Dates</a>
   </nav>
-  <a class="nav__bag" href="#collection" aria-label="Bag">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-    <b id="bagCount">0</b>
-  </a>
+  <a class="nav__bag" href="#collection">Discover</a>
 </header>
 
-<!-- Side dots -->
 <ul class="dots" id="dots" aria-hidden="true">
   <li></li><li></li><li></li><li></li><li></li><li></li>
 </ul>
 
-<!-- ============ SCROLL STAGE ============ -->
 <main id="top">
 <div class="stage" id="stage">
 
@@ -60,74 +52,67 @@
 
   <div class="panels">
 
-    <!-- 1 HERO -->
     <section class="panel panel--hero" data-i="0">
       <div class="panel__box reveal">
-        <p class="eyebrow">Eau de Parfum · Edition 01</p>
-        <h1 class="silver hero__title">ARGENT</h1>
-        <p class="lead">A fragrance cast in liquid silver.<br>Cold light, warm skin.</p>
+        <p class="eyebrow">Niche Perfumery · Five Dates</p>
+        <h1 class="silver hero__title">MLS</h1>
+        <p class="hero__sub silver">A date. A scent. An identity.</p>
+        <p class="lead">Every date holds a different identity.</p>
         <div class="row">
-          <a class="btn btn--glass" href="#story">Begin the unsealing</a>
+          <a class="btn btn--glass" href="#story">Begin</a>
           <span class="scrollcue"><i></i>Scroll</span>
         </div>
       </div>
     </section>
 
-    <!-- 2 UNSEAL -->
     <section class="panel panel--left" id="story" data-i="1">
       <article class="card glass tilt reveal">
         <span class="num">01</span>
         <h2 class="silver">Unsealed.</h2>
-        <p>One quiet turn and the silver cap lifts away. Everything that follows is deliberate: the weight, the sound, the light catching steel.</p>
-        <div class="tags"><span>Machined steel cap</span><span>Soft-close seal</span></div>
+        <p>The cap lifts away and the object is revealed: a sculpture first, a fragrance second. Every detail is deliberate, from the weight of the metal to the way the glass holds the light.</p>
+        <div class="tags"><span>Metallic cylindrical cap</span><span>Polished &amp; brushed finish</span></div>
       </article>
     </section>
 
-    <!-- 3 CRYSTAL -->
     <section class="panel panel--right panel--top" data-i="2">
       <article class="card glass tilt reveal">
         <span class="num">02</span>
-        <h2 class="silver">Cut like crystal.</h2>
-        <p>A faceted diamond, brushed by hand to a satin frost. The bottle is a sculpture that happens to hold a perfume.</p>
-        <div class="tags"><span>Frosted glass</span><span>Hand-brushed silver</span></div>
+        <h2 class="silver">Architecture, in glass.</h2>
+        <p>Geometric silhouettes. Asymmetric structures. Circular cutouts and sculptural curves. Each MLS bottle is designed as a collectible object, and no two are the same.</p>
+        <div class="tags"><span>Sculptural glass</span><span>Industrial minimalism</span></div>
       </article>
     </section>
 
-    <!-- 4 NOTES -->
-    <section class="panel panel--left" id="notes" data-i="3">
+    <section class="panel panel--left" data-i="3">
       <article class="card glass tilt reveal card--wide">
         <span class="num">03</span>
-        <h2 class="silver">The Mist.</h2>
-        <p>A single press releases a cloud that opens bright, settles warm, and lingers like moonlight on skin.</p>
-        <ul class="notes">
-          <li><small>Top</small><b>Bergamot · Silver Sage</b></li>
-          <li><small>Heart</small><b>Iris · Cedar · Pink Pepper</b></li>
-          <li><small>Base</small><b>Amber · Musk · Vetiver</b></li>
+        <h2 class="silver">Five dates.</h2>
+        <p>No names. Only dates. Choose the one that feels like you.</p>
+        <ul class="datelist">
+          <li><a href="17-09.html"><b class="silver">17.09</b><small>Dark Woody Aromatic</small><span aria-hidden="true">→</span></a></li>
+          <li><a href="08-04.html"><b class="silver">08.04</b><small>Citrus Aromatic</small><span aria-hidden="true">→</span></a></li>
+          <li><a href="26-11.html"><b class="silver">26.11</b><small>Warm Oriental Amber</small><span aria-hidden="true">→</span></a></li>
+          <li><a href="12-06.html"><b class="silver">12.06</b><small>Smoky Woody Earthy</small><span aria-hidden="true">→</span></a></li>
+          <li><a href="03-02.html"><b class="silver">03.02</b><small>Soft Floral Woody</small><span aria-hidden="true">→</span></a></li>
         </ul>
       </article>
     </section>
 
-    <!-- 5 SILLAGE -->
     <section class="panel panel--right panel--bottom" data-i="4">
       <article class="card glass tilt reveal">
         <span class="num">04</span>
-        <h2 class="silver">Leaves a trail.</h2>
-        <div class="meters">
-          <div><span>Sillage</span><i style="--v:.86"></i></div>
-          <div><span>Longevity</span><i style="--v:.92"></i></div>
-          <div><span>Freshness</span><i style="--v:.74"></i></div>
-        </div>
+        <h2 class="silver">Remembered by its date.</h2>
+        <p>You will recognise it by its look, and carry it by its scent. Five fragrance concepts, five distinct characters, one unmistakable house.</p>
       </article>
     </section>
 
-    <!-- 6 CTA -->
     <section class="panel panel--left panel--end" data-i="5">
       <article class="card glass tilt reveal card--cta">
         <span class="num">05</span>
-        <h2 class="silver">Wear the light.</h2>
-        <p>MLS ARGENT — Eau de Parfum, 100&nbsp;ml.</p>
+        <h2 class="silver">Find your date.</h2>
+        <p>MLS — Eau de Parfum.</p>
         <div class="row">
-          <a class="btn btn--silver" href="#collection">Shop the collection</a>
+          <a class="btn btn--silver" href="#collection">View the collection</a>
           <a class="btn btn--ghost" href="#top">Replay ↑</a>
         </div>
       </article>
@@ -136,40 +121,96 @@
   </div>
 </div>
 
-<!-- ============ COLLECTION ============ -->
 <section class="collection" id="collection">
   <div class="collection__glow"></div>
-  <div class="wrap">
+
+  <div class="wrap" id="philosophy">
     <header class="section-head reveal">
-      <p class="eyebrow">The Collection</p>
-      <h2 class="silver">Choose your size.</h2>
-      <p class="lead">Same silver. Same mist. Three ways to carry it.</p>
+      <p class="eyebrow">The Philosophy</p>
+      <h2 class="silver">Every date holds a different identity.</h2>
+      <p class="lead lead--wide">MLS is a fragrance house built on restraint. We believe a perfume should be remembered the way a meaningful day is remembered: by a date, a feeling, a presence. Each of our five fragrances carries only its date as a name, and a world of character beneath it.</p>
     </header>
 
-    <div class="products">
-      <article class="product glass tilt reveal">
-        <div class="product__img"><img src="img/bottle.webp" alt="MLS Argent 30 ml" loading="lazy" style="--s:.7"></div>
-        <div class="product__meta"><h3>Argent <em>Travel</em></h3><span>30 ml</span></div>
-        <div class="product__buy"><b>Rs. 6,500</b><button class="btn btn--glass add">Add to bag</button></div>
+    <div class="pillars reveal">
+      <div class="pillar glass"><b>I</b><h3>Architectural design</h3><p>Bottles conceived as sculpture: geometric, asymmetric, finished in polished and brushed metal.</p></div>
+      <div class="pillar glass"><b>II</b><h3>Identity by date</h3><p>A single date names each fragrance. Nothing more is needed, and nothing is explained away.</p></div>
+      <div class="pillar glass"><b>III</b><h3>Collectible objects</h3><p>Five distinct silhouettes, one design language, made to be displayed as much as worn.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap collection__list">
+    <header class="section-head reveal">
+      <p class="eyebrow">The Collection</p>
+      <h2 class="silver">Choose your date.</h2>
+      <p class="lead">Five fragrances. Five characters. One house.</p>
+    </header>
+
+    <div class="dates">
+      <article class="dcard glass tilt reveal" style="--accent:#7c6a99">
+        <figure class="tint " style="--accent:#7c6a99;--s:1"><img src="img/bottle.webp" alt="MLS 17.09 fragrance bottle" loading="lazy"><i></i></figure>
+        <div class="dcard__body">
+          <h3 class="dcard__date silver">17.09</h3>
+          <p class="dcard__tag">Quiet power after midnight.</p>
+          <p class="dcard__card">Black pepper, black tea and dark amber in a woody, shadowed composition.</p>
+          <span class="chip">Dark Woody Aromatic</span>
+          <a class="btn btn--glass" href="17-09.html">View Fragrance <span aria-hidden="true">→</span></a>
+        </div>
       </article>
-      <article class="product glass tilt reveal product--featured">
-        <span class="badge">Signature</span>
-        <div class="product__img"><img src="img/bottle.webp" alt="MLS Argent 50 ml" loading="lazy" style="--s:.85"></div>
-        <div class="product__meta"><h3>Argent <em>Eau de Parfum</em></h3><span>50 ml</span></div>
-        <div class="product__buy"><b>Rs. 9,800</b><button class="btn btn--silver add">Add to bag</button></div>
+      <article class="dcard glass tilt reveal" style="--accent:#7fb0d6">
+        <figure class="tint " style="--accent:#7fb0d6;--s:1"><img src="img/bottle.webp" alt="MLS 08.04 fragrance bottle" loading="lazy"><i></i></figure>
+        <div class="dcard__body">
+          <h3 class="dcard__date silver">08.04</h3>
+          <p class="dcard__tag">Clear sight. Light step.</p>
+          <p class="dcard__card">Lemon, juniper and rosemary over white cedar: crisp, aromatic, weightless.</p>
+          <span class="chip">Citrus Aromatic</span>
+          <a class="btn btn--glass" href="08-04.html">View Fragrance <span aria-hidden="true">→</span></a>
+        </div>
       </article>
-      <article class="product glass tilt reveal">
-        <div class="product__img"><img src="img/bottle.webp" alt="MLS Argent 100 ml" loading="lazy" style="--s:1"></div>
-        <div class="product__meta"><h3>Argent <em>Grand</em></h3><span>100 ml</span></div>
-        <div class="product__buy"><b>Rs. 14,500</b><button class="btn btn--glass add">Add to bag</button></div>
+      <article class="dcard glass tilt reveal" style="--accent:#c0813f">
+        <figure class="tint " style="--accent:#c0813f;--s:1"><img src="img/bottle.webp" alt="MLS 26.11 fragrance bottle" loading="lazy"><i></i></figure>
+        <div class="dcard__body">
+          <h3 class="dcard__date silver">26.11</h3>
+          <p class="dcard__tag">Seduction, unhurried.</p>
+          <p class="dcard__card">Saffron, jasmine and amber melting into vanilla and sandalwood.</p>
+          <span class="chip">Warm Oriental Amber</span>
+          <a class="btn btn--glass" href="26-11.html">View Fragrance <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="dcard glass tilt reveal" style="--accent:#7d8f78">
+        <figure class="tint " style="--accent:#7d8f78;--s:1"><img src="img/bottle.webp" alt="MLS 12.06 fragrance bottle" loading="lazy"><i></i></figure>
+        <div class="dcard__body">
+          <h3 class="dcard__date silver">12.06</h3>
+          <p class="dcard__tag">Walk your own path.</p>
+          <p class="dcard__card">Pine, birch smoke and oakmoss: earthy, smoky and entirely independent.</p>
+          <span class="chip">Smoky Woody Earthy</span>
+          <a class="btn btn--glass" href="12-06.html">View Fragrance <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="dcard glass tilt reveal" style="--accent:#c9b27c">
+        <figure class="tint " style="--accent:#c9b27c;--s:1"><img src="img/bottle.webp" alt="MLS 03.02 fragrance bottle" loading="lazy"><i></i></figure>
+        <div class="dcard__body">
+          <h3 class="dcard__date silver">03.02</h3>
+          <p class="dcard__tag">Sweetness, composed.</p>
+          <p class="dcard__card">Pear blossom, iris and tonka: refined, softly sweet and composed.</p>
+          <span class="chip">Soft Floral Woody</span>
+          <a class="btn btn--glass" href="03-02.html">View Fragrance <span aria-hidden="true">→</span></a>
+        </div>
       </article>
     </div>
   </div>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
-      <span>Bergamot</span><span>Silver Sage</span><span>Iris</span><span>Cedar</span><span>Pink Pepper</span><span>Amber</span><span>Musk</span><span>Vetiver</span>
-      <span>Bergamot</span><span>Silver Sage</span><span>Iris</span><span>Cedar</span><span>Pink Pepper</span><span>Amber</span><span>Musk</span><span>Vetiver</span>
+      <span>17.09</span>
+      <span>08.04</span>
+      <span>26.11</span>
+      <span>12.06</span>
+      <span>03.02</span>
+      <span>17.09</span>
+      <span>08.04</span>
+      <span>26.11</span>
+      <span>12.06</span>
+      <span>03.02</span>
     </div>
   </div>
 </section>
@@ -177,9 +218,9 @@
 
 <footer class="footer">
   <div class="wrap footer__in">
-    <div class="footer__brand">MLS<span>·</span>ARGENT</div>
-    <nav><a href="#story">Story</a><a href="#notes">Notes</a><a href="#collection">Collection</a><a href="#top">Back to top</a></nav>
-    <small>© 2026 MLS Fragrance. All rights reserved.</small>
+    <div class="footer__brand">MLS</div>
+    <nav><a href="#story">Story</a><a href="#philosophy">Philosophy</a><a href="#collection">The Dates</a><a href="#top">Back to top</a></nav>
+    <small>© 2026 MLS. A date. A scent. An identity.</small>
   </div>
 </footer>
 

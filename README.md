@@ -3,6 +3,12 @@
 Silver glass (glassmorphism) landing page. 96 frames scroll ke saath canvas par play hote hain.
 Pure static site: **no build step, no npm** — Vercel par seedha chalti hai.
 
+## MLS date collection
+- 5 fragrances, named only by date: 17.09, 08.04, 26.11, 12.06, 03.02 (pages: `17-09.html` etc., URLs `/17-09`).
+- Content (copy, notes, SEO, prompts) lives in `tools/data.py`. After editing: `python3 tools/build.py` regenerates `index.html`, the 5 product pages and `docs/MLS-Creative-Brief.md`.
+- `docs/MLS-Creative-Brief.md` holds the internal animal references + AI image prompts. It is NOT deployed (see `.vercelignore`).
+- Button links ("Enter 17.09" ...): set `window.MLS_ORDER_LINK` in `js/config.js` (WhatsApp / store link).
+
 ## Folder structure
 ```
 index.html        # page content / text
