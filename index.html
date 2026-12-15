@@ -27,15 +27,24 @@
 
 <div class="progress"><span id="progressBar"></span></div>
 
-<header class="nav glass">
-  <a class="nav__logo" href="#top" aria-label="MLS home">MLS</a>
-  <nav class="nav__links" aria-label="Primary">
+<header class="topbar" id="topbar">
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav class="topbar__l" aria-label="Primary">
     <a href="#story">Story</a>
     <a href="#philosophy">Philosophy</a>
-    <a href="#collection">The Dates</a>
   </nav>
-  <a class="nav__bag" href="#collection">Discover</a>
+  <a class="topbar__logo" href="#top" aria-label="MLS home">MLS</a>
+  <nav class="topbar__r" aria-label="Collection">
+    <a href="#collection">The Dates</a>
+    <a class="topbar__btn" href="#collection">Discover</a>
+  </nav>
 </header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#story">Story</a>
+  <a href="#philosophy">Philosophy</a>
+  <a href="#collection">The Dates</a>
+  <p>A date. A scent. An identity.</p>
+</div>
 
 <ul class="dots" id="dots" aria-hidden="true">
   <li></li><li></li><li></li><li></li><li></li><li></li>
@@ -53,15 +62,23 @@
   <div class="panels">
 
     <section class="panel panel--hero" data-i="0">
-      <div class="panel__box reveal">
-        <p class="eyebrow">Niche Perfumery · Five Dates</p>
-        <h1 class="silver hero__title">MLS</h1>
-        <p class="hero__sub silver">A date. A scent. An identity.</p>
-        <p class="lead">Every date holds a different identity.</p>
-        <div class="row">
-          <a class="btn btn--glass" href="#story">Begin</a>
-          <span class="scrollcue"><i></i>Scroll</span>
+      <div class="hero reveal">
+        <div class="hero__left">
+          <p class="hero__eyebrow"><i></i>Niche Fragrance House</p>
+          <h1 class="hero__h">
+            <span>A date.</span>
+            <span>A scent.</span>
+            <span class="it silver">An identity.</span>
+          </h1>
         </div>
+        <div class="hero__right">
+          <p class="hero__lead">Five sculptural fragrances, each named by a single date.</p>
+          <div class="row">
+            <a class="btn btn--outline" href="#collection">Discover the dates <span aria-hidden="true">→</span></a>
+          </div>
+          <span class="scrollcue"><i></i>Scroll to unseal</span>
+        </div>
+        <p class="hero__dates" aria-hidden="true"><span>17.09</span><span>08.04</span><span>26.11</span><span>12.06</span><span>03.02</span></p>
       </div>
     </section>
 
@@ -224,6 +241,7 @@
   </div>
 </footer>
 
+<script src="js/nav.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
