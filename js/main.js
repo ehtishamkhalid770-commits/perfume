@@ -221,18 +221,6 @@
     });
   }
 
-  // add to bag
-  let bag = 0;
-  const bagCount = $('#bagCount'), bagBtn = $('.nav__bag');
-  $$('.add').forEach((b) => b.addEventListener('click', () => {
-    bag++;
-    bagCount.textContent = bag;
-    bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump');
-    const old = b.textContent;
-    b.textContent = 'Added ✓'; b.classList.add('added');
-    setTimeout(() => { b.textContent = old; b.classList.remove('added'); }, 1400);
-  }));
-
   /* ================= INIT ================= */
   window.addEventListener('scroll', onScroll, { passive: true });
   let rt;
