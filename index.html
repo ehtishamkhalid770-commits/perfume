@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MLS ARGENT — Eau de Parfum</title>
+<meta name="description" content="MLS ARGENT — a fragrance cast in liquid silver. Scroll through the unsealing and the mist.">
+<meta name="theme-color" content="#050507">
+<meta property="og:title" content="MLS ARGENT — Eau de Parfum">
+<meta property="og:description" content="A fragrance cast in liquid silver.">
+<meta property="og:image" content="img/bottle.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-live="polite">
+  <div class="loader__inner">
+    <div class="loader__logo">MLS</div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+    <div class="loader__pct"><span id="loaderPct">0</span>%</div>
+  </div>
+</div>
+
+<!-- Scroll progress -->
+<div class="progress"><span id="progressBar"></span></div>
+
+<!-- Nav -->
+<header class="nav glass">
+  <a class="nav__logo" href="#top" aria-label="MLS home">MLS<span>·</span>ARGENT</a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#story">Story</a>
+    <a href="#notes">Notes</a>
+    <a href="#collection">Collection</a>
+  </nav>
+  <a class="nav__bag" href="#collection" aria-label="Bag">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <b id="bagCount">0</b>
+  </a>
+</header>
+
+<!-- Side dots -->
+<ul class="dots" id="dots" aria-hidden="true">
+  <li></li><li></li><li></li><li></li><li></li><li></li>
+</ul>
+
+<!-- ============ SCROLL STAGE ============ -->
+<main id="top">
+<div class="stage" id="stage">
+
+  <div class="sticky">
+    <canvas id="scene" aria-label="Perfume bottle animation"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="panels">
+
+    <!-- 1 HERO -->
+    <section class="panel panel--hero" data-i="0">
+      <div class="panel__box reveal">
+        <p class="eyebrow">Eau de Parfum · Edition 01</p>
+        <h1 class="silver hero__title">ARGENT</h1>
+        <p class="lead">A fragrance cast in liquid silver.<br>Cold light, warm skin.</p>
+        <div class="row">
+          <a class="btn btn--glass" href="#story">Begin the unsealing</a>
+          <span class="scrollcue"><i></i>Scroll</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 UNSEAL -->
+    <section class="panel panel--left" id="story" data-i="1">
+      <article class="card glass tilt reveal">
+        <span class="num">01</span>
+        <h2 class="silver">Unsealed.</h2>
+        <p>One quiet turn and the silver cap lifts away. Everything that follows is deliberate: the weight, the sound, the light catching steel.</p>
+        <div class="tags"><span>Machined steel cap</span><span>Soft-close seal</span></div>
+      </article>
+    </section>
+
+    <!-- 3 CRYSTAL -->
+    <section class="panel panel--right panel--top" data-i="2">
+      <article class="card glass tilt reveal">
+        <span class="num">02</span>
+        <h2 class="silver">Cut like crystal.</h2>
+        <p>A faceted diamond, brushed by hand to a satin frost. The bottle is a sculpture that happens to hold a perfume.</p>
+        <div class="tags"><span>Frosted glass</span><span>Hand-brushed silver</span></div>
+      </article>
+    </section>
+
+    <!-- 4 NOTES -->
+    <section class="panel panel--left" id="notes" data-i="3">
+      <article class="card glass tilt reveal card--wide">
+        <span class="num">03</span>
+        <h2 class="silver">The Mist.</h2>
+        <p>A single press releases a cloud that opens bright, settles warm, and lingers like moonlight on skin.</p>
+        <ul class="notes">
+          <li><small>Top</small><b>Bergamot · Silver Sage</b></li>
+          <li><small>Heart</small><b>Iris · Cedar · Pink Pepper</b></li>
+          <li><small>Base</small><b>Amber · Musk · Vetiver</b></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 5 SILLAGE -->
+    <section class="panel panel--right panel--bottom" data-i="4">
+      <article class="card glass tilt reveal">
+        <span class="num">04</span>
+        <h2 class="silver">Leaves a trail.</h2>
+        <div class="meters">
+          <div><span>Sillage</span><i style="--v:.86"></i></div>
+          <div><span>Longevity</span><i style="--v:.92"></i></div>
+          <div><span>Freshness</span><i style="--v:.74"></i></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6 CTA -->
+    <section class="panel panel--left panel--end" data-i="5">
+      <article class="card glass tilt reveal card--cta">
+        <span class="num">05</span>
+        <h2 class="silver">Wear the light.</h2>
+        <p>MLS ARGENT — Eau de Parfum, 100&nbsp;ml.</p>
+        <div class="row">
+          <a class="btn btn--silver" href="#collection">Shop the collection</a>
+          <a class="btn btn--ghost" href="#top">Replay ↑</a>
+        </div>
+      </article>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection" id="collection">
+  <div class="collection__glow"></div>
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">The Collection</p>
+      <h2 class="silver">Choose your size.</h2>
+      <p class="lead">Same silver. Same mist. Three ways to carry it.</p>
+    </header>
+
+    <div class="products">
+      <article class="product glass tilt reveal">
+        <div class="product__img"><img src="img/bottle.webp" alt="MLS Argent 30 ml" loading="lazy" style="--s:.7"></div>
+        <div class="product__meta"><h3>Argent <em>Travel</em></h3><span>30 ml</span></div>
+        <div class="product__buy"><b>Rs. 6,500</b><button class="btn btn--glass add">Add to bag</button></div>
+      </article>
+      <article class="product glass tilt reveal product--featured">
+        <span class="badge">Signature</span>
+        <div class="product__img"><img src="img/bottle.webp" alt="MLS Argent 50 ml" loading="lazy" style="--s:.85"></div>
+        <div class="product__meta"><h3>Argent <em>Eau de Parfum</em></h3><span>50 ml</span></div>
+        <div class="product__buy"><b>Rs. 9,800</b><button class="btn btn--silver add">Add to bag</button></div>
+      </article>
+      <article class="product glass tilt reveal">
+        <div class="product__img"><img src="img/bottle.webp" alt="MLS Argent 100 ml" loading="lazy" style="--s:1"></div>
+        <div class="product__meta"><h3>Argent <em>Grand</em></h3><span>100 ml</span></div>
+        <div class="product__buy"><b>Rs. 14,500</b><button class="btn btn--glass add">Add to bag</button></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Bergamot</span><span>Silver Sage</span><span>Iris</span><span>Cedar</span><span>Pink Pepper</span><span>Amber</span><span>Musk</span><span>Vetiver</span>
+      <span>Bergamot</span><span>Silver Sage</span><span>Iris</span><span>Cedar</span><span>Pink Pepper</span><span>Amber</span><span>Musk</span><span>Vetiver</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">MLS<span>·</span>ARGENT</div>
+    <nav><a href="#story">Story</a><a href="#notes">Notes</a><a href="#collection">Collection</a><a href="#top">Back to top</a></nav>
+    <small>© 2026 MLS Fragrance. All rights reserved.</small>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
