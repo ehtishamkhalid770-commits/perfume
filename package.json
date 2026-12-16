@@ -4,7 +4,12 @@
   "private": true,
   "description": "MLS ARGENT scroll-driven perfume website (static)",
   "scripts": {
+    "dev": "node server.js",
     "build": "echo static site - nothing to build",
-    "start": "npx serve ."
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check js/config.js && node --check js/nav.js && node --check js/main.js && node --check js/animations.js && node --check js/product.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

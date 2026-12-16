@@ -47,7 +47,11 @@
     return new Promise((res) => {
       const img = new Image();
       img.decoding = 'async';
-      img.onload = () => { images[i] = img; tick(); res(); };
+      img.onload = () => {
+        const done = () => { images[i] = img; tick(); res(); };
+        if (img.decode) img.decode().then(done, done);
+        else done();
+      };
       img.onerror = () => { tick(); res(); };
       img.src = framePath(i);
     });
@@ -77,6 +81,14 @@
   }
 
   /* ================= CANVAS ================= */
+  let stageTop = 0, stageHeight = 1, maxDocScroll = 1;
+  function measure() {
+    const r = stage.getBoundingClientRect();
+    stageTop = r.top + window.scrollY;
+    stageHeight = Math.max(1, r.height - H);
+    maxDocScroll = Math.max(1, document.documentElement.scrollHeight - H);
+  }
+
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
@@ -84,6 +96,7 @@
     portrait = W / H < 0.9;
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
+    measure();
     dirty = true;
   }
 
@@ -110,16 +123,21 @@
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
 
     const iw = imgA.naturalWidth, ih = imgA.naturalHeight;
     let dw, dh, dx, dy;
 
     if (!portrait) {
-      // cover + a touch of zoom for parallax room
-      const s = Math.max(W / iw, H / ih) * 1.06;
+      // preserve full bottle height (cap to base) cleanly below the navbar on wide viewports
+      const fitH = (H / ih) * 0.98;
+      const cover = Math.max(W / iw, H / ih) * 1.02;
+      const s = Math.min(cover, fitH * 1.04);
       dw = iw * s; dh = ih * s;
-      dx = (W - dw) / 2 - mouse.x * 18;
-      dy = (H - dh) / 2 - mouse.y * 12;
+      const navOffset = Math.min(34, H * 0.042);
+      dx = (W - dw) / 2 - mouse.x * 14;
+      dy = (H - dh) / 2 + navOffset - mouse.y * 10;
     } else {
       // phones: bottle in the upper area, camera pans right when the mist appears
       const s = Math.min((W * 2.0) / iw, (H * 0.62) / ih * 1.5);
@@ -127,7 +145,7 @@
       const pan = smooth(clamp((frame - 52) / 16, 0, 1));
       const focusX = 0.5 + 0.13 * pan;
       dx = W / 2 - dw * focusX;
-      dy = H * 0.37 - dh / 2;
+      dy = H * 0.39 - dh / 2;
     }
 
     ctx.globalAlpha = 1;
@@ -148,18 +166,45 @@
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
       ctx.fillStyle = g; ctx.fillRect(0, dy + dh * 0.82, W, dh * 0.18);
       ctx.globalCompositeOperation = 'source-over';
+    } else {
+      // seamlessly blend any visible frame edge into the dark studio background
+      ctx.globalCompositeOperation = 'destination-out';
+      if (dy > 0) {
+        const g = ctx.createLinearGradient(0, dy, 0, dy + dh * 0.1);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(dx, dy, dw, dh * 0.1);
+      }
+      if (dy + dh < H) {
+        const g = ctx.createLinearGradient(0, dy + dh * 0.9, 0, dy + dh);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+        ctx.fillStyle = g; ctx.fillRect(dx, dy + dh * 0.9, dw, dh * 0.1);
+      }
+      if (dx > 0) {
+        const g = ctx.createLinearGradient(dx, 0, dx + dw * 0.08, 0);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(dx, dy, dw * 0.08, dh);
+      }
+      if (dx + dw < W) {
+        const g = ctx.createLinearGradient(dx + dw * 0.92, 0, dx + dw, 0);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+        ctx.fillStyle = g; ctx.fillRect(dx + dw * 0.92, dy, dw * 0.08, dh);
+      }
+      ctx.globalCompositeOperation = 'source-over';
     }
   }
 
   /* ================= SCROLL ================= */
-  let scrollP = 0;
+  let scrollP = 0, lastScrollY = -1;
   function onScroll() {
-    const r = stage.getBoundingClientRect();
-    const total = r.height - H;
-    scrollP = clamp(-r.top / total, 0, 1);
+    const sy = window.scrollY;
+    if (sy === lastScrollY) return;
+    lastScrollY = sy;
+    const stageRelTop = stageTop - sy;
+    const stageRelBottom = stageRelTop + stageHeight + H;
+    scrollP = clamp(-stageRelTop / stageHeight, 0, 1);
     target = frameFromProgress(scrollP);
-    progressBar.style.transform = `scaleX(${clamp(window.scrollY / (document.documentElement.scrollHeight - H), 0, 1)})`;
-    dotsWrap.classList.toggle('hide', r.bottom < H * 0.6 || r.top > H * 0.5);
+    progressBar.style.transform = `scaleX(${clamp(sy / maxDocScroll, 0, 1)})`;
+    dotsWrap.classList.toggle('hide', stageRelBottom < H * 0.6 || stageRelTop > H * 0.5);
   }
 
   let last = performance.now();
@@ -167,9 +212,11 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
 
-    const k = reduceMotion ? 1 : 1 - Math.pow(0.0008, dt);   // time-based easing
+    onScroll();
+
+    const k = reduceMotion ? 1 : 1 - Math.pow(0.00025, dt);   // velvety time-based easing synced with Lenis
     const diff = target - current;
-    if (Math.abs(diff) > 0.002) { current += diff * k; dirty = true; } else if (current !== target) { current = target; dirty = true; }
+    if (Math.abs(diff) > 0.001) { current += diff * k; dirty = true; } else if (current !== target) { current = target; dirty = true; }
 
     if (finePointer && !portrait && !reduceMotion) {
       const mk = 1 - Math.pow(0.002, dt);
@@ -223,11 +270,19 @@
 
   /* ================= INIT ================= */
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('load', () => { measure(); lastScrollY = -1; onScroll(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { measure(); lastScrollY = -1; onScroll(); });
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { measure(); lastScrollY = -1; onScroll(); }).observe(document.body);
+  }
   let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); onScroll(); }, 80); });
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); lastScrollY = -1; onScroll(); }, 80); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   resize();
+  lastScrollY = -1;
   onScroll();
   preload();
   requestAnimationFrame(loop);

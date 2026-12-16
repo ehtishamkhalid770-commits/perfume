@@ -26,7 +26,14 @@
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true });
+    lenis = new window.Lenis({
+      lerp: 0.06,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.4,
+      smoothWheel: true,
+      syncTouch: true,
+    });
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -151,7 +158,7 @@
       const tween = gsap.to(track, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: {
-          trigger: pin, start: 'top top', end: () => '+=' + dist() * 1.05, pin: true, scrub: 0.8,
+          trigger: pin, start: 'top top', end: () => '+=' + dist() * 1.05, pin: true, scrub: 1.15,
           invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: (self) => {
             gsap.set(fillEl, { scaleX: self.progress });
